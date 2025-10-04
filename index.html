@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Responsive Design Tasks</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+
+        .task-section {
+            background: white;
+            margin: 20px auto;
+            padding: 30px;
+            max-width: 1200px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .task-section--full {
+            /* used for the large portfolio section that should span full width */
+            max-width: 100%;
+            padding: 0;
+        }
+
+        .task-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 5px;
+            margin-bottom: 25px;
+        }
+
+        .task-header-wrapper {
+            padding: 30px;
+        }
+
+        /* TASK 0: Responsive Typography */
+        /* Mobile */
+        .typography-content h1 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .typography-content h2 {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .typography-content p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Tablet */
+        @media (min-width: 768px) {
+            .typography-content h1 {
+                font-size: 32px;
+            }
+            
+            .typography-content h2 {
+                font-size: 26px;
+            }
+            
+            .typography-content p {
+                font-size: 18px;
+            }
+        }
+
+        /* Desktop */
+        @media (min-width: 1024px) {
+            .typography-content h1 {
+                font-size: 42px;
+            }
+            
+            .typography-content h2 {
+                font-size: 34px;
+            }
+            
+            .typography-content p {
+                font-size: 20px;
+            }
+        }
+
+        /* TASK 1: Responsive Layout */
+        .layout-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .layout-block {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+            flex: 1 1 100%;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Mobile: stacked by default */
+        @media (max-width: 767px) {
+            .layout-block {
+                flex: 1 1 100%;
+            }
+        }
+
+        /* Tablet: 2 blocks per row */
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .layout-block {
+                flex: 1 1 calc(50% - 10px);
+            }
+            
+            .layout-block:nth-child(3) {
+                flex: 1 1 100%;
+            }
+        }
+
+        /* Desktop: 3 blocks in a row */
+        @media (min-width: 1024px) {
+            .layout-block {
+                flex: 1 1 calc(33.333% - 10px);
+            }
+        }
+
+        /* Screen size indicator */
+        .screen-indicator {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-size: 12px;
+            z-index: 9999;
+        }
+
+        .screen-indicator::before {
+            content: "📱 Mobile";
+        }
+
+        @media (min-width: 768px) {
+            .screen-indicator::before {
+                content: "📱 Tablet";
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .screen-indicator::before {
+                content: "💻 Desktop";
+            }
+        }
+
+        /* Bootstrap customizations for Task 2 */
+        .bootstrap-col {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: bold;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Utility container used where inline "max-width:1170px" was previously set */
+        .container-custom {
+            max-width: 1170px;
+            margin: 0 auto;
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+
+        /* TASK 4: Portfolio Page Styles */
+        .portfolio-title {
+            font-size: 28px;
+            color: #333;
+            font-weight: 700;
+            margin-bottom: 30px; /* moved from inline */
+        }
+
+        @media (min-width: 768px) {
+            .portfolio-title {
+                font-size: 36px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .portfolio-title {
+                font-size: 42px;
+            }
+        }
+
+        /* Project Cards */
+        .project-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+        }
+
+        /* variants for project-image backgrounds (moved from inline styles) */
+        .project-image--blue { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .project-image--pink { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .project-image--cyan { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .project-image--sunset { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+
+        @media (min-width: 768px) {
+            .project-image {
+                height: 200px;
+            }
+        }
+
+        .project-card .card-body {
+            padding: 20px;
+        }
+
+        .project-card-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .project-card-text {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .project-badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        /* Info Cards */
+        .info-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .profile-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            margin: 0 auto 20px;
+            color: white;
+        }
+
+        @media (min-width: 768px) {
+            .profile-photo {
+                width: 150px;
+                height: 150px;
+                font-size: 60px;
+            }
+        }
+
+        .info-card-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+            text-align: center;
+        }
+
+        .info-subtitle {
+            text-align: center;
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .info-text {
+            color: #666;
+            line-height: 1.8;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        @media (min-width: 768px) {
+            .info-text {
+                font-size: 15px;
+            }
+        }
+
+        .desktop-text {
+            display: none;
+        }
+
+        @media (min-width: 992px) {
+            .desktop-text {
+                display: block;
+            }
+        }
+
+        /* Skills */
+        .skill-item {
+            margin-bottom: 15px;
+        }
+
+        .skill-name {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        .skill-bar-container {
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            transition: width 1s ease;
+        }
+
+        /* Contacts */
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .contact-text {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .contact-text strong {
+            color: #333;
+        }
+
+        /* Footer */
+        .portfolio-footer {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 0 20px;
+        }
+
+        .footer-container {
+            max-width: 1170px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .footer-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .footer-text {
+            color: rgba(255,255,255,0.9);
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background: white;
+            color: #667eea;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            color: rgba(255,255,255,0.9);
+            font-size: 14px;
+        }
+
+        .footer-note {
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        /* small centered note (moved from inline) */
+        .center-note {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+        }
+
+        /* Navbar specific rules moved from inline */
+        .portfolio-navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 24px;
+        }
+
+        .navbar-brand span { margin-left: 10px; }
+
+        /* Portfolio main wrapper moved from inline */
+        .portfolio-main {
+            padding: 40px 15px;
+            background: #f8f9fa;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="screen-indicator"></div>
+
+    <!-- TASK 0: Responsive Typography -->
+    <div class="task-section">
+        <div class="task-header">
+            <h3>🧠 Task 0: Responsive Typography</h3>
+            <small>Resize the browser window to see font changes</small>
+        </div>
+        <div class="typography-content">
+            <h1>Responsive H1 Heading</h1>
+            <h2>Responsive H2 Subheading</h2>
+            <p>
+                This is a paragraph with responsive font size. On mobile devices the font is small (14px), 
+                on tablets medium (18px), and on desktops large (20px). Heading sizes also adapt 
+                to screen size for better readability.
+            </p>
+        </div>
+    </div>
+
+    <!-- TASK 1: Responsive Layout with Media Queries -->
+    <div class="task-section">
+        <div class="task-header">
+            <h3>🧱 Task 1: Responsive Layout (Pure CSS)</h3>
+            <small>Desktop: 3 in a row | Tablet: 2+1 | Mobile: stacked</small>
+        </div>
+        <div class="layout-container">
+            <div class="layout-block">Block 1</div>
+            <div class="layout-block">Block 2</div>
+            <div class="layout-block">Block 3</div>
+        </div>
+    </div>
+
+    <!-- TASK 2: Bootstrap Grid System -->
+    <div class="task-section">
+        <div class="task-header">
+            <h3>🧩 Task 2: Bootstrap 12-Column Grid</h3>
+            <small>Bootstrap responsive grid with breakpoints</small>
+        </div>
+        <div class="row">
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="bootstrap-col">Column 1<br><small>(col-lg-4 col-md-6 col-12)</small></div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="bootstrap-col">Column 2<br><small>(col-lg-4 col-md-6 col-12)</small></div>
+            </div>
+            <div class="col-12 col-md-12 col-lg-4">
+                <div class="bootstrap-col">Column 3<br><small>(col-lg-4 col-md-12 col-12)</small></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="center-note">
+        <p>✨ Resize the browser window to see responsiveness in action! ✨</p>
+        <p><small>All tasks use modern approaches to responsive design</small></p>
+    </div>
+
+    <!-- TASK 3 & 4: Responsive Portfolio Page -->
+    <div class="task-section task-section--full">
+        <div class="task-header-wrapper">
+            <div class="task-header">
+                <h3>💼 Task 3 & 4: Responsive Portfolio Page</h3>
+                <small>Complete portfolio with Header, Main (projects + information) and Footer</small>
+            </div>
+        </div>
+
+        <!-- HEADER - Bootstrap Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark portfolio-navbar">
+            <div class="container-fluid container-custom">
+                <a class="navbar-brand d-flex align-items-center" href="#">
+                    🌙 <span>Abushemenov Alisher</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#portfolioNav" 
+                        aria-controls="portfolioNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="portfolioNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#projects">Projects</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#about">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contact">Contacts</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- MAIN CONTENT -->
+        <div class="portfolio-main">
+            <div class="container-custom">
+                <div class="row">
+                    <!-- LEFT PART - PROJECTS -->
+                    <div class="col-lg-8 mb-4">
+                        <h2 class="portfolio-title">🚀 My Projects</h2>
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <div class="project-card">
+                                    <div class="project-image project-image--blue">
+                                        🌐
+                                    </div>
+                                    <div class="card-body">
+                                        <h5 class="project-card-title">Corporate Website</h5>
+                                        <p class="project-card-text">Modern responsive website for a large company using React and Bootstrap.</p>
+                                        <div class="project-tags">
+                                            <span class="project-badge">React</span>
+                                            <span class="project-badge">Bootstrap</span>
+                                            <span class="project-badge">API</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+                                <div class="project-card">
+                                    <div class="project-image project-image--pink">
+                                        🛒
+                                    </div>
+                                    <div class="card-body">
+                                        <h5 class="project-card-title">Online Store</h5>
+                                        <p class="project-card-text">Full-featured e-commerce project with cart, filters and payment.</p>
+                                        <div class="project-tags">
+                                            <span class="project-badge">JavaScript</span>
+                                            <span class="project-badge">Node.js</span>
+                                            <span class="project-badge">MongoDB</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+                                <div class="project-card">
+                                    <div class="project-image project-image--cyan">
+                                        📱
+                                    </div>
+                                    <div class="card-body">
+                                        <h5 class="project-card-title">Mobile Application</h5>
+                                        <p class="project-card-text">Cross-platform application for task and project management.</p>
+                                        <div class="project-tags">
+                                            <span class="project-badge">React Native</span>
+                                            <span class="project-badge">Firebase</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+                                <div class="project-card">
+                                    <div class="project-image project-image--sunset">
+                                        🎨
+                                    </div>
+                                    <div class="card-body">
+                                        <h5 class="project-card-title">Design System</h5>
+                                        <p class="project-card-text">Comprehensive UI component library for corporate products.</p>
+                                        <div class="project-tags">
+                                            <span class="project-badge">Figma</span>
+                                            <span class="project-badge">CSS</span>
+                                            <span class="project-badge">Storybook</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT PART - INFORMATION ABOUT ME AND CONTACTS -->
+                    <div class="col-lg-4">
+                        <!-- About me -->
+                        <div class="info-card mb-4" id="about">
+                            <div class="profile-photo">👨‍💻</div>
+                            <h3 class="info-card-title">Abushemenov Alisher</h3>
+                            <p class="info-subtitle">Full-Stack Developer</p>
+                            <p class="info-text">
+                                Hello! I'm a web developer with 5 years of experience creating modern web applications. 
+                                I specialize in Frontend, but also work with Backend technologies.
+                            </p>
+                            <p class="info-text desktop-text">
+                                Passionate about creating quality user experience and writing clean code.
+                            </p>
+                        </div>
+
+                        <!-- Skills -->
+                        <div class="info-card mb-4">
+                            <h3 class="info-card-title">💪 Skills</h3>
+                            <div class="skill-item">
+                                <div class="skill-name">JavaScript / React</div>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar-fill" style="width: 95%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-name">HTML / CSS / Bootstrap</div>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar-fill" style="width: 90%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-name">Node.js / Express</div>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar-fill" style="width: 85%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-name">UI/UX Design</div>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar-fill" style="width: 80%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contacts -->
+                        <div class="info-card" id="contact">
+                            <h3 class="info-card-title">📞 Contacts</h3>
+                            <div class="contact-item">
+                                <div class="contact-icon">📧</div>
+                                <div class="contact-text">
+                                    <strong>Email:</strong><br>
+                                    alisher.abushemenov@gmail.com
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">📱</div>
+                                <div class="contact-text">
+                                    <strong>Phone:</strong><br>
+                                    +7 (705) 123-45-67
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">📍</div>
+                                <div class="contact-text">
+                                    <strong>Location:</strong><br>
+                                    Astana, Kazakhstan
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="portfolio-footer">
+            <div class="footer-container">
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <h4 class="footer-title">About Portfolio</h4>
+                        <p class="footer-text">
+                            This responsive portfolio is created using Bootstrap Grid System and Media Queries. 
+                            Demonstrates a modern approach to web development.
+                        </p>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <h4 class="footer-title">Quick Links</h4>
+                        <ul class="footer-links">
+                            <li><a href="#projects">Projects</a></li>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#contact">Contacts</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <h4 class="footer-title">Social Media</h4>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon">📘</a>
+                            <a href="#" class="social-icon">🐦</a>
+                            <a href="#" class="social-icon">💼</a>
+                            <a href="#" class="social-icon">📷</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 Abushemenov Alisher. All rights reserved.</p>
+                    <p class="footer-note">Created with Bootstrap 5 & Custom CSS</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
